@@ -1,0 +1,11 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${exec_prefix}/include
+
+Name: gc-card
+Description: C99 ABI for Dolphin-compatible GameCube memory cards (GCI folders)
+Version: @VERSION@
+Libs: -L${libdir} -lgc_card
+Libs.private: -lpthread -ldl -lm
+Cflags: -I${includedir}

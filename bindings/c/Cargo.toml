@@ -1,0 +1,24 @@
+[package]
+name = "gc-card-c"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Saavylab LLC <jayson@saavylab.com>"]
+repository = "https://github.com/texturesgg/gc-card"
+description = "C99 ABI bindings for gc-card (Dolphin GCI-folder memory card)"
+publish = false
+
+[lib]
+name = "gc_card"
+crate-type = ["staticlib", "cdylib"]
+doc = false
+doctest = false
+
+[dependencies]
+gc-card = { path = "../..", features = ["c-api"] }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
