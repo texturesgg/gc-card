@@ -348,11 +348,17 @@ fn format_clears_only_gci_files_and_preserves_other_entries() {
 fn deep_unicode_paths_exceeding_legacy_1088_byte_buffer() {
     let tmp = TempDir::new().unwrap();
     let mut deep = PathBuf::from(tmp.path());
-    // Build a > 1200-byte path containing multi-byte Unicode segments.
-    for i in 0..24 {
+    // macOS APFS enforces PATH_MAX = 1024 bytes; test >1200 bytes on Linux and
+    // a deep multi-byte Unicode path within PATH_MAX on other platforms.
+    let (segments, min_bytes) = if cfg!(target_os = "linux") {
+        (24, 1200)
+    } else {
+        (6, 250)
+    };
+    for i in 0..segments {
         deep.push(format!("メモリカード_émoji_{i:02}_abcdefghijklmnopqrstuvwxyz"));
     }
-    assert!(deep.to_string_lossy().len() > 1200);
+    assert!(deep.to_string_lossy().len() > min_bytes);
 
     let mut slot = CardSlot::open_or_create_folder(&deep, *b"GALE", *b"01").unwrap();
     let h = slot.create("UnicodeDeepSave", SECTOR_SIZE as u32, 42).unwrap();
